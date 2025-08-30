@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Notas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f0ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+      display: none;
+    }
+
+    h2 {
+      color: #0055cc;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #0055cc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #0055cc;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #003d99;
+    }
+
+    #resultadoFinal {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla 1: Nombre -->
+  <div class="card" id="pantalla1" style="display:block;">
+    <h2>👋 Bienvenido</h2>
+    <p>Por favor, ingresa tu nombre:</p>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <button onclick="irAPantalla2()">Continuar</button>
+  </div>
+
+  <!-- Pantalla 2: Notas -->
+  <div class="card" id="pantalla2">
+    <h2 id="saludo"></h2>
+    <p>Aquí puedes ingresar tus notas:</p>
+    <input type="number" id="nota1" placeholder="Nota del Periodo 1" step="0.1" min="0" max="5">
+    <input type="number" id="nota2" placeholder="Nota del Periodo 2" step="0.1" min="0" max="5">
+    <button onclick="calcular()">Calcular</button>
+  </div>
+
+  <!-- Pantalla 3: Resultado -->
+  <div class="card" id="pantalla3">
+    <h2>📊 Resultado</h2>
+    <div id="resultadoFinal"></div>
+    <button onclick="reiniciar()">🔄 Volver a empezar</button>
+  </div>
+
+  <script>
+    let nombreUsuario = "";
+
+    function irAPantalla2() {
+      const nombreInput = document.getElementById("nombre").value.trim();
+      if (nombreInput === "") {
+        alert("⚠️ Por favor ingresa tu nombre.");
+        return;
+      }
+      nombreUsuario = nombreInput;
+      document.getElementById("pantalla1").style.display = "none";
+      document.getElementById("pantalla2").style.display = "block";
+      document.getElementById("saludo").innerText = "Hola, " + nombreUsuario + " 👋";
+    }
+
+    function calcular() {
+      const nota1 = parseFloat(document.getElementById("nota1").value);
+      const nota2 = parseFloat(document.getElementById("nota2").value);
+
+      if (isNaN(nota1) || isNaN(nota2)) {
+        alert("⚠️ Ingresa las dos notas.");
+        return;
+      }
+
+      const promedioNecesario = 3.0;
+      const notaNecesaria = (promedioNecesario * 3) - (nota1 + nota2);
+
+      let mensaje = "";
+      if (notaNecesaria <= 0) {
+        mensaje = "✅ " + nombreUsuario + ", ya tienes asegurado el año 🎉";
+      } else if (notaNecesaria > 5) {
+        mensaje = "❌ " + nombreUsuario + ", necesitas más de 5.0 en el Periodo 3. Pierdes el año 😢";
+      } else {
+        mensaje = "👉 " + nombreUsuario + ", necesitas al menos " + notaNecesaria.toFixed(2) + " en el Periodo 3 para aprobar.";
+      }
+
+      document.getElementById("pantalla2").style.display = "none";
+      document.getElementById("pantalla3").style.display = "block";
+      document.getElementById("resultadoFinal").innerText = mensaje;
+    }
+
+    function reiniciar() {
+      document.getElementById("pantalla3").style.display = "none";
+      document.getElementById("pantalla1").style.display = "block";
+      document.getElementById("nombre").value = "";
+      document.getElementById("nota1").value = "";
+      document.getElementById("nota2").value = "";
+    }
+  </script>
+
+</body>
+</html>
